@@ -1,6 +1,6 @@
 # coreanimation-rs
 
-Safe Rust bindings for Apple's [QuartzCore / Core Animation](https://developer.apple.com/documentation/quartzcore) framework on macOS.
+Safe Rust bindings for Apple's [QuartzCore / Core Animation](https://developer.apple.com/documentation/quartzcore) framework on macOS and iOS.
 
 The crate wraps layers, animations, transactions, the three display links
 (`CVDisplayLink`, `CADisplayLink`, `CAMetalDisplayLink`), HDR/EDR metadata,
@@ -19,12 +19,18 @@ gaps.
 
 - macOS 11 or later and a Swift toolchain (Xcode or the Command Line Tools) to
   build the bridge. Rust 1.82 or later.
+- iOS 26 or later on devices and simulators with Xcode. Constraint layout, remote layers and `CVDisplayLink` are macOS-only.
+- `QuartzDisplayLink::new_main_screen_with_callback` runs the callback on the main thread.
+- `MetalDrawable::add_presented_handler` is unavailable on the iOS simulator.
+- Layer autoresizing masks and Metal display synchronization settings are macOS-only.
 - Some APIs need a newer system and say so at run time instead of aborting:
   `MetalDisplayLink`, `QuartzDisplayLink` and perceptual spring animations need
   macOS 14 (constructors return `None` or an error), `MetalLayer`
   developer-HUD properties need macOS 13, tone mapping needs macOS 15 and
   `preferred_dynamic_range` needs macOS 26 (the `supports_*` functions report
   availability).
+
+For an iOS build, patch `apple-cf` and `apple-metal` in the consumer's workspace to versions that include their iOS bridges.
 
 ```toml
 [dependencies]

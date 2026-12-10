@@ -60,11 +60,13 @@ impl MetalLayer {
 
     #[must_use]
     /// Returns whether the Metal layer is display sync enabled.
+    #[cfg(target_os = "macos")]
     pub fn display_sync_enabled(&self) -> bool {
         unsafe { crate::ffi::ca_metal_layer_get_display_sync_enabled(self.as_layer_ptr()) }
     }
 
     /// Sets the Metal layer's display sync enabled.
+    #[cfg(target_os = "macos")]
     pub fn set_display_sync_enabled(&self, value: bool) {
         unsafe { crate::ffi::ca_metal_layer_set_display_sync_enabled(self.as_layer_ptr(), value) };
     }

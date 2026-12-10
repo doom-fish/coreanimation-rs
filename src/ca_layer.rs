@@ -2,10 +2,13 @@ use std::ffi::CStr;
 
 use crate::animation::{Animation, AnimationLike};
 use crate::ca_action::{Action, ActionLike};
+#[cfg(target_os = "macos")]
 use crate::ca_constraint::{Constraint, LayoutManager};
+#[cfg(target_os = "macos")]
+use crate::layer::AutoresizingMask;
 use crate::layer::{
-    AutoresizingMask, ContentsFilter, ContentsFormat, CornerCurve, CornerMask, DynamicRange,
-    EdgeAntialiasingMask, Layer, LayerDelegate, ToneMapMode,
+    ContentsFilter, ContentsFormat, CornerCurve, CornerMask, DynamicRange, EdgeAntialiasingMask,
+    Layer, LayerDelegate, ToneMapMode,
 };
 use crate::private::cstring_from_str;
 use crate::transform::Transform3D;
@@ -207,11 +210,13 @@ impl Layer {
 
     #[must_use]
     /// Returns the layer's autoresizing mask.
+    #[cfg(target_os = "macos")]
     pub fn autoresizing_mask(&self) -> AutoresizingMask {
         AutoresizingMask::from(unsafe { crate::ffi::ca_layer_get_autoresizing_mask(self.as_ptr()) })
     }
 
     /// Sets the layer's autoresizing mask.
+    #[cfg(target_os = "macos")]
     pub fn set_autoresizing_mask(&self, value: AutoresizingMask) {
         unsafe { crate::ffi::ca_layer_set_autoresizing_mask(self.as_ptr(), value.bits()) };
     }
@@ -342,12 +347,14 @@ impl Layer {
         }
     }
 
+    #[cfg(target_os = "macos")]
     #[must_use]
     /// Returns the layer layout manager.
     pub fn layout_manager(&self) -> Option<LayoutManager> {
         unsafe { LayoutManager::from_raw(crate::ffi::ca_layer_get_layout_manager(self.as_ptr())) }
     }
 
+    #[cfg(target_os = "macos")]
     /// Sets the layer layout manager.
     pub fn set_layout_manager(&self, value: Option<&LayoutManager>) {
         unsafe {
@@ -358,6 +365,7 @@ impl Layer {
         };
     }
 
+    #[cfg(target_os = "macos")]
     #[must_use]
     /// Returns the layer constraints.
     pub fn constraints(&self) -> Vec<Constraint> {
@@ -369,6 +377,7 @@ impl Layer {
             .collect()
     }
 
+    #[cfg(target_os = "macos")]
     /// Sets the layer constraints.
     pub fn set_constraints(&self, constraints: &[&Constraint]) {
         let raw: Vec<*mut core::ffi::c_void> =
@@ -376,6 +385,7 @@ impl Layer {
         unsafe { crate::ffi::ca_layer_set_constraints(self.as_ptr(), raw.as_ptr(), raw.len()) };
     }
 
+    #[cfg(target_os = "macos")]
     /// Adds a constraint to the layer.
     pub fn add_constraint(&self, constraint: &Constraint) {
         unsafe { crate::ffi::ca_layer_add_constraint(self.as_ptr(), constraint.as_ptr()) };

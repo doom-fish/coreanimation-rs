@@ -1,9 +1,12 @@
 use core::ffi::{c_char, c_void};
+#[cfg(not(all(target_os = "ios", target_abi = "sim")))]
 use core::mem::ManuallyDrop;
 use std::ffi::CStr;
 use std::ops::{BitAnd, BitAndAssign, BitOr, BitOrAssign, Deref};
+#[cfg(not(all(target_os = "ios", target_abi = "sim")))]
 use std::sync::{Mutex, PoisonError};
 
+#[cfg(not(all(target_os = "ios", target_abi = "sim")))]
 use doom_fish_utils::callback_context::CallbackContext;
 
 use apple_cf::cg::CGImage;
@@ -45,6 +48,12 @@ macro_rules! layer_wrapper {
             /// Creates a new wrapper instance.
             pub fn new() -> Option<Self> {
                 unsafe { Layer::from_raw($ctor()) }.map(|inner| Self { inner })
+            }
+
+            #[must_use]
+            #[allow(clippy::missing_safety_doc)]
+            pub unsafe fn from_raw_borrowed(ptr: *mut core::ffi::c_void) -> Option<Self> {
+                unsafe { Layer::from_raw_borrowed(ptr) }.map(|inner| Self { inner })
             }
         }
 
@@ -726,6 +735,7 @@ impl MetalDrawable {
         unsafe { crate::ffi::ca_metal_drawable_presented_time(self.ptr) }
     }
 
+    #[cfg(not(all(target_os = "ios", target_abi = "sim")))]
     pub fn add_presented_handler<F>(&self, handler: F)
     where
         F: FnOnce(f64) + Send + 'static,
@@ -745,9 +755,12 @@ impl MetalDrawable {
     }
 }
 
+#[cfg(not(all(target_os = "ios", target_abi = "sim")))]
 type PresentedFn = dyn FnOnce(f64) + Send;
+#[cfg(not(all(target_os = "ios", target_abi = "sim")))]
 type PresentedHandler = Mutex<Option<Box<PresentedFn>>>;
 
+#[cfg(not(all(target_os = "ios", target_abi = "sim")))]
 unsafe extern "C" fn drawable_presented_trampoline(context: *mut c_void, presented_time: f64) {
     let _ = unsafe {
         CallbackContext::<PresentedHandler>::with(context, "Drawable presented handler", |slot| {

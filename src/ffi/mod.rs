@@ -3,12 +3,15 @@
 
 use core::ffi::{c_char, c_void};
 
-pub use apple_cf::raw::{CVDisplayLinkOutputCallback, CVSMPTETime, CVTime, CVTimeStamp};
+#[cfg(target_os = "macos")]
+pub use apple_cf::raw::CVDisplayLinkOutputCallback;
+pub use apple_cf::raw::{CVSMPTETime, CVTime, CVTimeStamp};
 
 #[allow(clippy::upper_case_acronyms)]
 pub type TransactionCompletionCallback = Option<unsafe extern "C" fn(context: *mut c_void)>;
 
 pub type ContextReleaseCallback = Option<unsafe extern "C" fn(context: *mut c_void)>;
+#[cfg(not(all(target_os = "ios", target_abi = "sim")))]
 pub type DrawablePresentedCallback =
     Option<unsafe extern "C" fn(context: *mut c_void, presented_time: f64)>;
 
@@ -269,6 +272,7 @@ unsafe extern "C" {
         time: f64,
     );
     pub fn ca_metal_drawable_presented_time(handle: *mut c_void) -> f64;
+    #[cfg(not(all(target_os = "ios", target_abi = "sim")))]
     pub fn ca_metal_drawable_add_presented_handler(
         handle: *mut c_void,
         callback: DrawablePresentedCallback,
@@ -434,7 +438,9 @@ unsafe extern "C" {
     pub fn ca_layer_get_corner_curve(handle: *mut c_void) -> i32;
     pub fn ca_layer_set_corner_curve(handle: *mut c_void, value: i32);
     pub fn ca_layer_corner_curve_expansion_factor(value: i32) -> f64;
+    #[cfg(target_os = "macos")]
     pub fn ca_layer_get_autoresizing_mask(handle: *mut c_void) -> u32;
+    #[cfg(target_os = "macos")]
     pub fn ca_layer_set_autoresizing_mask(handle: *mut c_void, value: u32);
     pub fn ca_layer_get_name(handle: *mut c_void) -> *mut c_char;
     pub fn ca_layer_set_name(handle: *mut c_void, value: *const c_char);
@@ -478,6 +484,10 @@ unsafe extern "C" {
         object_handle: *mut c_void,
     );
     pub fn ca_layer_set_delegate(handle: *mut c_void, delegate_handle: *mut c_void);
+}
+
+#[cfg(target_os = "macos")]
+unsafe extern "C" {
     pub fn ca_layer_get_layout_manager(handle: *mut c_void) -> *mut c_void;
     pub fn ca_layer_set_layout_manager(handle: *mut c_void, manager_handle: *mut c_void);
     pub fn ca_layer_constraint_count(handle: *mut c_void) -> usize;
@@ -501,7 +511,9 @@ unsafe extern "C" {
     pub fn ca_constraint_get_source_attribute(handle: *mut c_void) -> i32;
     pub fn ca_constraint_get_scale(handle: *mut c_void) -> f64;
     pub fn ca_constraint_get_offset(handle: *mut c_void) -> f64;
+}
 
+unsafe extern "C" {
     pub fn ca_animation_get_timing_function(handle: *mut c_void) -> *mut c_void;
     pub fn ca_animation_set_timing_function(handle: *mut c_void, value_handle: *mut c_void);
     pub fn ca_animation_get_timing_function_name(handle: *mut c_void) -> i32;
@@ -603,6 +615,16 @@ unsafe extern "C" {
     pub fn ca_transaction_set_animation_timing_function_name(value: i32);
 
     pub fn ca_quartz_display_link_new_main_screen() -> *mut c_void;
+    pub fn ca_quartz_display_link_new_main_screen_with_callback(
+        callback: Option<unsafe extern "C" fn(*mut c_void, f64, f64)>,
+        context: *mut c_void,
+    ) -> *mut c_void;
+    pub fn ca_quartz_display_link_set_preferred_frame_rate_range(
+        handle: *mut c_void,
+        minimum: f32,
+        maximum: f32,
+        preferred: f32,
+    );
     pub fn ca_quartz_display_link_add_to_main_run_loop(handle: *mut c_void);
     pub fn ca_quartz_display_link_remove_from_main_run_loop(handle: *mut c_void);
     pub fn ca_quartz_display_link_invalidate(handle: *mut c_void);
@@ -648,7 +670,9 @@ unsafe extern "C" {
     pub fn ca_metal_layer_set_maximum_drawable_count(handle: *mut c_void, value: usize) -> bool;
     pub fn ca_metal_layer_get_presents_with_transaction(handle: *mut c_void) -> bool;
     pub fn ca_metal_layer_set_presents_with_transaction(handle: *mut c_void, value: bool);
+    #[cfg(target_os = "macos")]
     pub fn ca_metal_layer_get_display_sync_enabled(handle: *mut c_void) -> bool;
+    #[cfg(target_os = "macos")]
     pub fn ca_metal_layer_set_display_sync_enabled(handle: *mut c_void, value: bool);
     pub fn ca_metal_layer_get_allows_next_drawable_timeout(handle: *mut c_void) -> bool;
     pub fn ca_metal_layer_set_allows_next_drawable_timeout(handle: *mut c_void, value: bool);
@@ -778,7 +802,10 @@ unsafe extern "C" {
     pub fn ca_tiled_layer_set_levels_of_detail_bias(handle: *mut c_void, value: usize);
     pub fn ca_tiled_layer_get_tile_size(handle: *mut c_void, out_size: *mut c_void) -> bool;
     pub fn ca_tiled_layer_set_tile_size(handle: *mut c_void, width: f64, height: f64);
+}
 
+#[cfg(target_os = "macos")]
+unsafe extern "C" {
     pub fn ca_remote_layer_server_shared() -> *mut c_void;
     pub fn ca_remote_layer_server_get_port(handle: *mut c_void) -> u32;
     pub fn ca_remote_layer_server_layer_with_client_id(client_id: u32) -> *mut c_void;

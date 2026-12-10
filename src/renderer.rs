@@ -1,7 +1,7 @@
 use apple_cf::cg::{CGColorSpace, CGRect};
 use apple_metal::{pixel_format, CommandQueue, MetalTexture};
 
-use crate::display_link::CVTimeStamp;
+use crate::CVTimeStamp;
 use crate::error::CoreAnimationError;
 use crate::layer::LayerLike;
 use crate::private::handle_type;

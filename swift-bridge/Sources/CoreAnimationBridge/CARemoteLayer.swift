@@ -1,6 +1,7 @@
 import Foundation
 import QuartzCore
 
+#if os(macOS)
 @_cdecl("ca_remote_layer_server_shared")
 public func ca_remote_layer_server_shared() -> UnsafeMutableRawPointer? {
     caRetain(CARemoteLayerServer.shared())
@@ -46,3 +47,4 @@ public func ca_remote_layer_client_set_layer(_ handle: UnsafeMutableRawPointer?,
     let layer: CALayer? = caBorrow(layerHandle)
     client.layer = layer
 }
+#endif

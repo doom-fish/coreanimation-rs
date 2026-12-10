@@ -13,12 +13,14 @@ fn cametallayer_properties_round_trip() {
         .set_maximum_drawable_count(3)
         .expect("drawable count 3");
     layer.set_presents_with_transaction(true);
+    #[cfg(target_os = "macos")]
     layer.set_display_sync_enabled(false);
     layer.set_allows_next_drawable_timeout(false);
 
     assert!(!layer.framebuffer_only());
     assert_eq!(layer.maximum_drawable_count(), 3);
     assert!(layer.presents_with_transaction());
+    #[cfg(target_os = "macos")]
     assert!(!layer.display_sync_enabled());
     assert!(!layer.allows_next_drawable_timeout());
 }

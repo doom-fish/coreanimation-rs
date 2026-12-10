@@ -5,10 +5,11 @@ use std::sync::{
 };
 
 use coreanimation::{
-    Action, AutoresizingMask, CGRect, Constraint, ConstraintAttribute, ConstraintLayoutManager,
-    ContentsFilter, ContentsFormat, CornerCurve, CornerMask, DynamicRange, EdgeAntialiasingMask,
-    Layer, LayerActionKeys, LayerDelegate, Transition,
+    Action, CGRect, ContentsFilter, ContentsFormat, CornerCurve, CornerMask,
+    DynamicRange, EdgeAntialiasingMask, Layer, LayerActionKeys, LayerDelegate, Transition,
 };
+#[cfg(target_os = "macos")]
+use coreanimation::{AutoresizingMask, Constraint, ConstraintAttribute, ConstraintLayoutManager};
 
 fn main() -> Result<(), Box<dyn Error>> {
     let layer = Layer::new().ok_or("failed to create layer")?;
@@ -20,6 +21,7 @@ fn main() -> Result<(), Box<dyn Error>> {
     );
     layer.set_masked_corners(CornerMask::MIN_X_MIN_Y | CornerMask::MAX_X_MAX_Y);
     layer.set_corner_curve(CornerCurve::Continuous);
+    #[cfg(target_os = "macos")]
     layer.set_autoresizing_mask(AutoresizingMask::WIDTH_SIZABLE | AutoresizingMask::MIN_Y_MARGIN);
     layer.set_name("advanced-layer");
 
@@ -28,16 +30,20 @@ fn main() -> Result<(), Box<dyn Error>> {
         assert_eq!(layer.preferred_dynamic_range(), DynamicRange::High);
     }
 
-    let layout_manager = ConstraintLayoutManager::new().ok_or("failed to create layout manager")?;
-    layer.set_layout_manager(Some(&*layout_manager));
-    let constraint = Constraint::with_offset(
-        ConstraintAttribute::Width,
-        "superlayer",
-        ConstraintAttribute::Width,
-        -10.0,
-    )
-    .ok_or("failed to create constraint")?;
-    layer.set_constraints(&[&constraint]);
+    #[cfg(target_os = "macos")]
+    {
+        let layout_manager =
+            ConstraintLayoutManager::new().ok_or("failed to create layout manager")?;
+        layer.set_layout_manager(Some(&*layout_manager));
+        let constraint = Constraint::with_offset(
+            ConstraintAttribute::Width,
+            "superlayer",
+            ConstraintAttribute::Width,
+            -10.0,
+        )
+        .ok_or("failed to create constraint")?;
+        layer.set_constraints(&[&constraint]);
+    }
 
     let display_called = Arc::new(AtomicBool::new(false));
     let child = Layer::new().ok_or("failed to create child layer")?;

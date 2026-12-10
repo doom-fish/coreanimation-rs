@@ -4,30 +4,21 @@ version = 3
 
 [[package]]
 name = "apple-cf"
-version = "0.11.7"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "5a47effd5b5e7afd1c51ef8d1bacf86060565461c1fb6cf67aae433417c4048c"
-dependencies = [
- "doom-fish-utils 0.4.3",
-]
-
-[[package]]
-name = "apple-cf"
 version = "0.12.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "799ab3415228df60c174342065a1c8270ddeaaa35770b2e4ec7a3f63def6199c"
 dependencies = [
- "doom-fish-utils 0.5.0",
+ "doom-fish-utils",
 ]
 
 [[package]]
 name = "apple-metal"
-version = "0.10.4"
+version = "0.11.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "2e5ecd43c9a8443c6ea515108326330313d6390a0383152e6c2db7b776123974"
+checksum = "2b9bae83dda1b549fe7632cd91a72b0a43e2096adea815ddfd2a69bc7d626cf9"
 dependencies = [
- "apple-cf 0.11.7",
- "doom-fish-utils 0.4.3",
+ "apple-cf",
+ "doom-fish-utils",
 ]
 
 [[package]]
@@ -40,17 +31,11 @@ checksum = "c4512299f36f043ab09a583e57bceb5a5aab7a73db1805848e8fef3c9e8c78b3"
 name = "coreanimation-rs"
 version = "0.8.0"
 dependencies = [
- "apple-cf 0.12.0",
+ "apple-cf",
  "apple-metal",
  "bitflags",
- "doom-fish-utils 0.5.0",
+ "doom-fish-utils",
 ]
-
-[[package]]
-name = "doom-fish-utils"
-version = "0.4.3"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "b17b6b508be066ed1f17547113c170b9105d9b7d9ba0a9c86b6dc767167ec0f3"
 
 [[package]]
 name = "doom-fish-utils"

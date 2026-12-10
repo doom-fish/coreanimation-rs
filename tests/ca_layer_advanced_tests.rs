@@ -1,16 +1,20 @@
 #![allow(clippy::float_cmp)]
 
+#[cfg(target_os = "macos")]
 use std::sync::{
     atomic::{AtomicBool, Ordering},
     Arc,
 };
 
+use coreanimation::{Action, Layer, LayerDelegate, Transition};
+#[cfg(target_os = "macos")]
 use coreanimation::{
-    Action, AutoresizingMask, CGRect, Constraint, ConstraintAttribute, ConstraintLayoutManager,
+    AutoresizingMask, CGRect, Constraint, ConstraintAttribute, ConstraintLayoutManager,
     ContentsFilter, ContentsFormat, CornerCurve, CornerMask, DynamicRange, EdgeAntialiasingMask,
-    Layer, LayerActionKeys, LayerDelegate, Transition,
+    LayerActionKeys,
 };
 
+#[cfg(target_os = "macos")]
 #[test]
 fn calayer_advanced_surface_round_trip() {
     let layer = Layer::new().expect("layer");
@@ -140,6 +144,7 @@ fn delegate_action_provider_results_reach_the_layer() {
     assert!(layer.action_handle_for_key("position").is_some());
 }
 
+#[cfg(target_os = "macos")]
 #[test]
 fn constraints_need_finite_scale_and_offset() {
     for (scale, offset) in [

@@ -107,7 +107,11 @@ public func ca_renderer_render_at_time(_ handle: UnsafeMutableRawPointer?, _ tim
 private func textureReadStatus(_ texture: MTLTexture) -> Int32 {
     guard texture.textureType == .type2D else { return 2 }
     guard !texture.isFramebufferOnly else { return 4 }
+    #if os(macOS)
     guard texture.storageMode == .shared || texture.storageMode == .managed else { return 3 }
+    #else
+    guard texture.storageMode == .shared else { return 3 }
+    #endif
     return 0
 }
 

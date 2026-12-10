@@ -1,3 +1,5 @@
+#![cfg(target_os = "macos")]
+
 use std::sync::atomic::{AtomicBool, AtomicUsize, Ordering};
 use std::sync::Arc;
 use std::time::{Duration, Instant};

@@ -1,3 +1,5 @@
+#![cfg(target_os = "macos")]
+
 use apple_metal::{pixel_format, storage_mode, texture_usage, MetalDevice, TextureDescriptor};
 use coreanimation::{
     read_texture_bytes, CGColorSpace, CGRect, Color, Layer, RemoteLayerClient, RemoteLayerServer,

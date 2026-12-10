@@ -38,6 +38,7 @@ public func ca_metal_layer_set_presents_with_transaction(_ handle: UnsafeMutable
     layer.presentsWithTransaction = value
 }
 
+#if os(macOS)
 @_cdecl("ca_metal_layer_get_display_sync_enabled")
 public func ca_metal_layer_get_display_sync_enabled(_ handle: UnsafeMutableRawPointer?) -> Bool {
     guard let layer: CAMetalLayer = caBorrow(handle) else { return false }
@@ -49,6 +50,7 @@ public func ca_metal_layer_set_display_sync_enabled(_ handle: UnsafeMutableRawPo
     guard let layer: CAMetalLayer = caBorrow(handle) else { return }
     layer.displaySyncEnabled = value
 }
+#endif
 
 @_cdecl("ca_metal_layer_get_allows_next_drawable_timeout")
 public func ca_metal_layer_get_allows_next_drawable_timeout(_ handle: UnsafeMutableRawPointer?) -> Bool {

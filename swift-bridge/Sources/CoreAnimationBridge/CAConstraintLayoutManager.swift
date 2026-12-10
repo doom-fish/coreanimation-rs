@@ -1,6 +1,7 @@
 import Foundation
 import QuartzCore
 
+#if os(macOS)
 private func caConstraintAttribute(_ raw: Int32) -> CAConstraintAttribute {
     switch raw {
     case 1: return .midX
@@ -138,3 +139,4 @@ public func ca_layer_add_constraint(_ handle: UnsafeMutableRawPointer?, _ constr
     guard let layer: CALayer = caBorrow(handle), let constraint: CAConstraint = caBorrow(constraintHandle) else { return }
     layer.addConstraint(constraint)
 }
+#endif

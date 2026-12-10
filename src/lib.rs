@@ -30,6 +30,7 @@ pub mod ca_animation_group;
 /// Extensions for `CABasicAnimation` wrappers.
 pub mod ca_basic_animation;
 /// Extensions for `CAConstraint` and layout-manager wrappers.
+#[cfg(target_os = "macos")]
 pub mod ca_constraint;
 /// Extensions for `CADisplayLink` wrappers.
 pub mod ca_display_link;
@@ -54,6 +55,7 @@ pub mod ca_metal_layer;
 /// Extensions for `CAPropertyAnimation` wrappers.
 pub mod ca_property_animation;
 /// Extensions for remote layer wrappers.
+#[cfg(target_os = "macos")]
 pub mod ca_remote_layer;
 /// Extensions for `CAReplicatorLayer` wrappers.
 pub mod ca_replicator_layer;
@@ -78,6 +80,7 @@ pub mod ca_value_function;
 /// Color helpers backed by Core Graphics colors.
 pub mod color;
 /// `Core Video` display-link wrappers.
+#[cfg(target_os = "macos")]
 pub mod display_link;
 /// Emitter layer and emitter cell wrappers.
 pub mod emitter;
@@ -108,12 +111,14 @@ pub use animation::{
 };
 pub use ca_action::{Action, ActionLike};
 pub use ca_animation_delegate::{current_media_time, AnimationDelegate};
+#[cfg(target_os = "macos")]
 pub use ca_constraint::{Constraint, ConstraintAttribute, ConstraintLayoutManager, LayoutManager};
 pub use ca_display_link::QuartzDisplayLink;
 pub use ca_edr_metadata::EDRMetadata;
 pub use ca_frame_rate_range::FrameRateRange;
 pub use ca_media_timing::{MediaTimingFillMode, TimingFunction, TimingFunctionName};
 pub use ca_metal_display_link::{MetalDisplayLink, MetalDisplayLinkUpdate};
+#[cfg(target_os = "macos")]
 pub use ca_remote_layer::{RemoteLayerClient, RemoteLayerServer};
 pub use ca_replicator_layer::ReplicatorLayer;
 pub use ca_scroll_layer::{ScrollLayer, ScrollMode};
@@ -123,7 +128,10 @@ pub use ca_transaction::TransactionLockGuard;
 pub use ca_transform_layer::TransformLayer;
 pub use ca_value_function::{ValueFunction, ValueFunctionName};
 pub use color::Color;
-pub use display_link::{CVReturn, CVSMPTETime, CVTime, CVTimeStamp, DisplayLink};
+#[cfg(target_os = "macos")]
+pub use display_link::DisplayLink;
+pub use apple_cf::raw::CVReturn;
+pub use ffi::{CVSMPTETime, CVTime, CVTimeStamp};
 pub use emitter::{EmitterCell, EmitterLayer, EmitterMode, EmitterRenderMode, EmitterShape};
 pub use error::CoreAnimationError;
 pub use layer::{
@@ -145,18 +153,21 @@ pub mod prelude {
         current_media_time, read_texture_bytes, Action, ActionLike, Animation,
         AnimationCalculationMode, AnimationDelegate, AnimationGroup, AnimationLike,
         AutoresizingMask, BasicAnimation, CGAffineTransform, CGColorSpace, CVReturn, CVSMPTETime,
-        CVTime, CVTimeStamp, Color, Constraint, ConstraintAttribute, ConstraintLayoutManager,
-        ContentsFilter, ContentsFormat, ContentsGravity, CoreAnimationError, CornerCurve,
-        CornerMask, DisplayLink, DynamicRange, EDRMetadata, EdgeAntialiasingMask, EmitterCell,
-        EmitterLayer, EmitterMode, EmitterRenderMode, EmitterShape, FrameRateRange, GradientLayer,
-        GradientType, KeyframeAnimation, Layer, LayerActionKeys, LayerDelegate, LayerLike,
-        LayoutManager, LineCap, LineJoin, MediaTimingFillMode, MetalDisplayLink,
-        MetalDisplayLinkUpdate, MetalDrawable, MetalLayer, Path, PropertyAnimation,
-        QuartzDisplayLink, RemoteLayerClient, RemoteLayerServer, Renderer, ReplicatorLayer,
-        RotationMode, ScrollLayer, ScrollMode, ShapeFillRule, ShapeLayer, SpringAnimation,
-        TextAlignmentMode, TextLayer, TextTruncationMode, TiledLayer, TimingFunction,
-        TimingFunctionName, ToneMapMode, Transaction, TransactionCompletion, TransactionLockGuard,
-        Transform3D, TransformLayer, Transition, TransitionSubtype, TransitionType, ValueFunction,
-        ValueFunctionName,
+        CVTime, CVTimeStamp, Color, ContentsFilter, ContentsFormat, ContentsGravity,
+        CoreAnimationError, CornerCurve, CornerMask, DynamicRange, EDRMetadata,
+        EdgeAntialiasingMask, EmitterCell, EmitterLayer, EmitterMode, EmitterRenderMode,
+        EmitterShape, FrameRateRange, GradientLayer, GradientType, KeyframeAnimation, Layer,
+        LayerActionKeys, LayerDelegate, LayerLike, LineCap, LineJoin, MediaTimingFillMode,
+        MetalDisplayLink, MetalDisplayLinkUpdate, MetalDrawable, MetalLayer, Path,
+        PropertyAnimation, QuartzDisplayLink, Renderer, ReplicatorLayer, RotationMode, ScrollLayer,
+        ScrollMode, ShapeFillRule, ShapeLayer, SpringAnimation, TextAlignmentMode, TextLayer,
+        TextTruncationMode, TiledLayer, TimingFunction, TimingFunctionName, ToneMapMode,
+        Transaction, TransactionCompletion, TransactionLockGuard, Transform3D, TransformLayer,
+        Transition, TransitionSubtype, TransitionType, ValueFunction, ValueFunctionName,
+    };
+    #[cfg(target_os = "macos")]
+    pub use crate::{
+        Constraint, ConstraintAttribute, ConstraintLayoutManager, DisplayLink, LayoutManager,
+        RemoteLayerClient, RemoteLayerServer,
     };
 }

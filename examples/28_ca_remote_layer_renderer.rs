@@ -1,17 +1,24 @@
+#[cfg(not(target_os = "macos"))]
+fn main() {}
+
+#[cfg(target_os = "macos")]
 use std::error::Error;
 
+#[cfg(target_os = "macos")]
 use apple_metal::{pixel_format, storage_mode, texture_usage, MetalDevice, TextureDescriptor};
+#[cfg(target_os = "macos")]
 use coreanimation::{
     read_texture_bytes, CGColorSpace, CGRect, Color, Layer, RemoteLayerClient, RemoteLayerServer,
     Renderer,
 };
 
-const WIDTH: usize = 64;
-const HEIGHT: usize = 64;
-const WIDTH_F64: f64 = 64.0;
-const HEIGHT_F64: f64 = 64.0;
-
+#[cfg(target_os = "macos")]
 fn main() -> Result<(), Box<dyn Error>> {
+    const WIDTH: usize = 64;
+    const HEIGHT: usize = 64;
+    const WIDTH_F64: f64 = 64.0;
+    const HEIGHT_F64: f64 = 64.0;
+
     let server = RemoteLayerServer::shared().ok_or("failed to create remote layer server")?;
     let client = RemoteLayerClient::new(server.server_port())
         .ok_or("failed to create remote layer client")?;

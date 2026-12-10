@@ -217,6 +217,7 @@ public func ca_layer_corner_curve_expansion_factor(_ value: Int32) -> Double {
     CALayer.cornerCurveExpansionFactor(caCornerCurve(value))
 }
 
+#if os(macOS)
 @_cdecl("ca_layer_get_autoresizing_mask")
 public func ca_layer_get_autoresizing_mask(_ handle: UnsafeMutableRawPointer?) -> UInt32 {
     guard let layer: CALayer = caBorrow(handle) else { return 0 }
@@ -228,6 +229,7 @@ public func ca_layer_set_autoresizing_mask(_ handle: UnsafeMutableRawPointer?, _
     guard let layer: CALayer = caBorrow(handle) else { return }
     layer.autoresizingMask = CAAutoresizingMask(rawValue: value)
 }
+#endif
 
 @_cdecl("ca_layer_get_name")
 public func ca_layer_get_name(_ handle: UnsafeMutableRawPointer?) -> UnsafeMutablePointer<CChar>? {

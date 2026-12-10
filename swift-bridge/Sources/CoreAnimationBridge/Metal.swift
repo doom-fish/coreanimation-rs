@@ -91,10 +91,15 @@ public func ca_metal_drawable_present_in_command_buffer(
 
 @_cdecl("ca_metal_drawable_presented_time")
 public func ca_metal_drawable_presented_time(_ handle: UnsafeMutableRawPointer?) -> Double {
+    #if targetEnvironment(simulator)
+    return 0
+    #else
     guard let drawable: CAMetalDrawable = caBorrow(handle) else { return 0 }
     return drawable.presentedTime
+    #endif
 }
 
+#if !targetEnvironment(simulator)
 @_cdecl("ca_metal_drawable_add_presented_handler")
 public func ca_metal_drawable_add_presented_handler(
     _ handle: UnsafeMutableRawPointer?,
@@ -108,3 +113,4 @@ public func ca_metal_drawable_add_presented_handler(
         callback(owner.context, presented.presentedTime)
     }
 }
+#endif
