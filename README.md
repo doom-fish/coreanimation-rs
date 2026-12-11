@@ -34,7 +34,7 @@ For an iOS build, patch `apple-cf` and `apple-metal` in the consumer's workspace
 
 ```toml
 [dependencies]
-coreanimation-rs = "0.8.0"
+coreanimation-rs = "0.9.0"
 ```
 
 The library is imported as `coreanimation`.
